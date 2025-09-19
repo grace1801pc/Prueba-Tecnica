@@ -17,14 +17,23 @@ public class ClienteController {
 
     @Autowired
     private ClienteService clienteService;
-
-    // Buscar clientes
     @GetMapping
-    public ResponseEntity<List<ClienteDTO>> buscarClientes(@RequestParam("busqueda") String busqueda) {
-        List<ClienteDTO> clientes = clienteService.buscarClientes(busqueda);
+    
+    public ResponseEntity<List<ClienteDTO>> buscarClientes(
+            @RequestParam(value = "busqueda", required = false) String busqueda) {
+
+        List<ClienteDTO> clientes;
+
+        if (busqueda == null || busqueda.isEmpty()) {
+            
+            clientes = clienteService.buscarTodosLosClientes();
+        } else {
+           
+            clientes = clienteService.buscarClientes(busqueda);
+        }
+
         return ResponseEntity.ok(clientes);
     }
-
     // Crear cliente con dirección matriz
     @PostMapping
     public ResponseEntity<ClienteDTO> crearCliente(@RequestBody ClienteDTO clienteDTO) {

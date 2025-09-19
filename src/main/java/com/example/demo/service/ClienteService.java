@@ -33,6 +33,13 @@ public class ClienteService {
                 .map(this::convertirAClienteDTO)
                 .collect(Collectors.toList());
     }
+    public List<ClienteDTO> buscarTodosLosClientes() {
+        return clienteRepository.findAll()
+                .stream()
+                .map(this::convertirAClienteDTO)
+                .collect(Collectors.toList());
+    }
+
 
     // Crear cliente con dirección matriz
     @Transactional
